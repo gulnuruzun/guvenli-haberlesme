@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 server_files/
 received_files/
+
+# GitHub 100 MB sınırı nedeniyle repoya girmeyen büyük kayıtlar
+captures/mac_insecure.pcapng
+captures/mac_manual_aes.pcapng
