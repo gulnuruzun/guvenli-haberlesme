@@ -1,0 +1,25 @@
+=== 1) FIPS-197 Ek-B/C.1 test vektörü (tek blok, ECB, dolgusuz) ===
+Girdi          : 00112233445566778899aabbccddeeff
+Anahtar        : 000102030405060708090a0b0c0d0e0f
+Standart (FIPS): 69c4e0d86a7b0430d8cdb78070b4c55a
+Manuel         : 69c4e0d86a7b0430d8cdb78070b4c55a ESLEŞTİ ✔
+Kütüphane      : 69c4e0d86a7b0430d8cdb78070b4c55a ESLEŞTİ ✔
+Manuel çözme   : 00112233445566778899aabbccddeeff
+
+=== 2) Aynı anahtar/IV ile CBC + PKCS#7 (metin) ===
+Düz metin      : b'Merhaba KT\xc3\x9c Kriptoloji 2026!' (29 bayt)
+Manuel CBC     : 6255e0ed71b2139b19efbae3fd65d61eabaa53a07f7ee1b942a1c225d6b873ad
+Kütüphane CBC  : 6255e0ed71b2139b19efbae3fd65d61eabaa53a07f7ee1b942a1c225d6b873ad ESLEŞTİ ✔
+Manuel çözme   : b'Merhaba KT\xc3\x9c Kriptoloji 2026!'
+
+=== 3) Rastgele veriyle 200 deneme (farklı uzunluk, anahtar, IV) ===
+Uyuşmayan deneme sayısı: 0 ESLEŞTİ ✔
+
+=== 4) Farkların nedenleri (aynı girdi, farklı yapılandırma) ===
+a) Padding: 32 baytlık girdi -> CBC+PKCS7 çıktısı 48 bayt (tam dolgu bloğu eklenir); dolgusuz ECB: 32 bayt
+b) Mod: aynı 16B blok iki kez ->  ECB blokları AYNI | CBC blokları FARKLI
+c) IV: rastgele IV ile aynı metin iki kez şifrelenince çıktılar FARKLI
+d) GCM: aynı metin -> 45 bayt (metin 29 + 16B kimlik doğrulama etiketi, dolgu yok)
+
+=== 5) Hız (64 KB veri, CBC) ===
+Manuel: 243.7 ms | Kütüphane: 0.132 ms | oran ~1851x

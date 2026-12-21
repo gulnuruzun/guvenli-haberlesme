@@ -1,0 +1,5 @@
+Yöntem,Üretim-istemci (ms),Üretim-sunucu (ms),Üretim-toplam (ms),Değişim (ms),Giden (B),Gelen (B),Toplam paket (B)
+RSA-2048,0.00,52.13,52.13,1.95,476,472,948
+Diffie-Hellman-2048,5.41,5.33,10.74,14.53,474,432,906
+ECC (ECDH P-256),0.04,0.06,0.10,0.59,285,244,529
+Kyber (ML-KEM-768),0.00,3.91,3.91,12.63,1312,1364,2676
