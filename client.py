@@ -148,7 +148,7 @@ class SecureClient:
 def run_cli(a):
     c = SecureClient(a.host, a.port, a.name, a.mode, a.method, a.aes,
                      on_event=lambda k, d: print(f"\n<< {k}: {d}", flush=True))
-    m = c.connect()
+    m = c.connect() 
     print(f"Bağlandı. mod={a.mode} yöntem={a.method if a.mode == 'secure' else '-'}")
     if m:
         print("Anahtar değişimi:", {k: round(v, 2) for k, v in m.items()})
